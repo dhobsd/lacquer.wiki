@@ -1,13 +1,16 @@
 # Lacquer Project Goals
 
-The project aims to create a modern caching reverse proxy that checks a bunch of boxes. The high level goals of the project are:
+The project aims to create a modern scalable server framework that checks a bunch of boxes. The high level goals of the project are:
 
  * Scalability
+ * Reliability
  * Security
  * Extensibility
  * Visibility
 
-The impetus for this project is a recognition that the state-of-the-art in network server software doesn't seem reflected in the design of many or most open-source network servers. Although multicore and manycore systems are nearly ubiquitous, most servers still use threading models and synchronization strategies that inherently limit throughput and induce worst-case latency under high load. Multitenancy, when supported by software, comes at the cost of security: cross-user data is often only logically separated. Finally, these systems are often difficult to extend or adapt to new use-cases, often due to rigid architectures.
+Contributors to the project have years or decades of experience working with both proprietary and open-source codebases. We recognize that the state-of-the-art in network server software is not reflected in the most popular open-source projects. Although multicore and manycore systems are nearly ubiquitous, most servers still use threading models and synchronization strategies that inherently limit throughput and induce worst-case latency under high load. Multitenancy, when supported by software, comes at the cost of security: cross-user data is often only logically separated. These systems are often difficult to extend or adapt to new use-cases, often due to rigid architectures, unbounded execution time of tenant logic, conflation of configuration and logic, and a lack of visibility into what the system is doing.
+
+The design goals specified here are intended to be high-level. As the primary goal is to provide a scalable server framework, initial work won't be targeting any protocol in particular. As such, the software should work as a starting point for implementing numerous protocols.
 
 ## Scalability
 
@@ -39,6 +42,24 @@ When I/O operations would block, it makes sense to deschedule the blocking task 
 
 When executing logic on behalf of a tenant of the system, we must place upper bounds on the amount of time that code can execute to maintain predictability. We leave it up to the administrator(s) of the system to determine what an acceptable upper bound may be. 
 
+### Horizontal Scalability
+
+In high-traffic environments, it's unreasonable to think any single machine can handle the total load. Lacquer should be able to function in local and global clusters such that availability, data redundancy, and scalability can be provided.
+
+## Reliability
+
+### Redundancy
+
+Because Lacquer should support clustered operation, redundancy of data and service should be supported. It should be possible to replicate configuration changes between disparate instances of the software.
+
+### Zero-Downtime
+
+It should be possible to upgrade the software without service interruption.
+
+### Testing
+
+Because Lacquer is intended to be modular, APIs should be testable and tested. Comprehensive unit tests should be written for all APIs. End-to-end integration tests should validate correct behavior of the system in edge cases. Fuzz tests and property-based testing should be regularly performed both for security and correctness purposes.
+
 ## Security
 
 Multitenant software systems often go no further than a logical separation of data between tenants of the system. One of the more unfortunate consequences of this property is that bugs and exploits often yield access to potentially sensitive data belonging to another tenant of the system. Ideally, our design will also provide some security between outstanding requests in the system. While it may not be possible to protect against all data-sharing bugs (for example, leaking data between disparate requests to a single tenant as a result of a bug), a security- and privacy-first approach to systems design will go a long way towards mitigating these risks.
@@ -54,11 +75,29 @@ Logical separation of data (provided by e.g. a large cryptographic hash space) i
 ## Extensibility
 
 ### Configuration
+
+It's sometimes tempting to conflate logic with configuration, especially since the line between the two is frequently blurred. Configuration through command line flags is rigid and leads to verbose and sometimes ambiguous invocations of software. (For example, in some cases, a flag being specified twice means that the latter version takes effect; in other cases, the semantics are accumulative.) Configuration includes information about what system resources may be used (CPU / RAM limits, storage devices, network addresses and ports, protocols, etc.). This information is also sometimes useful to tenant logic. Where appropriate, this configuration information should be made available to tenant logic.
+
+Most (if not all) configuration parameters should support run-time modification. It is acceptable for configuration options to have some delay to take effect. Such changes should be persisted back to the configuration file.
+
 ### Modular Design
+
+The system should be modular in terms of source organization and behavior. It should be possible to extend the system at runtime through loading new modules, and modules should support upgrading at runtime as well.
+
 ### Tenant-Specified Logic
+
+Protocols should expose hooks into their state machines such that tenants may specify logic to mutate, build upon, and change the flow of the state at opportune times.
 
 ## Visibility
 
 ### Debugging
+
+Introspection into the system is necessary to make it easy to debug. Source-level documentation, tracing features, and debugging tools are all within scope of design.
+
 ### Metrics
+
+If a thing can be counted, it should.
+
 ### Logs
+
+Logs are important for understanding tons of things about how software operates, but are frequently a bottleneck. Short-term and long-term logs should be provided, but logging should never directly interfere with the progress through a protocol's state machine.
