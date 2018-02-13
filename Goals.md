@@ -2,6 +2,7 @@
 
 The project aims to create a modern scalable server framework that checks a bunch of boxes. The high level goals of the project are:
 
+ * Collaboration
  * Scalability
  * Reliability
  * Security
@@ -11,6 +12,10 @@ The project aims to create a modern scalable server framework that checks a bunc
 Contributors to the project have years or decades of experience working with both proprietary and open-source codebases. We recognize that the state-of-the-art in network server software is not reflected in the most popular open-source projects. Although multicore and manycore systems are nearly ubiquitous, most servers still use threading models and synchronization strategies that inherently limit throughput and induce worst-case latency under high load. Multitenancy, when supported by software, comes at the cost of security: cross-user data is often only logically separated. These systems are often difficult to extend or adapt to new use-cases, often due to rigid architectures, unbounded execution time of tenant logic, conflation of configuration and logic, and a lack of visibility into what the system is doing.
 
 The design goals specified here are intended to be high-level. As the primary goal is to provide a scalable server framework, initial work won't be targeting any protocol in particular. As such, the software should work as a starting point for implementing numerous protocols.
+
+## Collaboration
+
+As an open-source project, we accept suggestions, feedback, and criticism with grace. We are supportive of each other and recognize that no single contributor has a monopoly on information about the totality of the system. Contributions are welcomed based on their adherence to the goals listed in this document; contributors strive to educate and share knowledge with others to better the system. Conduct and communication with other contributors, administrators, and tenants of the system is cordial. We do not tolerate discrimination based on age, nationality, sexual orientation, identity of self, hair color, or anything else you might find in a more completionist code of conduct. In some cases, language barriers may impede successful communication. This is an unfortunate form of discrimination that is difficult to solve; hopefully as the project gains momentum, we can attract folks who can help in this regard.
 
 ## Scalability
 
@@ -90,6 +95,10 @@ Protocols should expose hooks into their state machines such that tenants may sp
 
 ## Visibility
 
+### Documentation
+
+Too often, documentation is an afterthought. Source-level documentation is encouraged, but this is often not useful to administrators of the software, or tenants of an installation. All aspects of the system must be documented to the aid of contributors, administrators, and tenants.
+
 ### Debugging
 
 Introspection into the system is necessary to make it easy to debug. Source-level documentation, tracing features, and debugging tools are all within scope of design.
@@ -101,3 +110,4 @@ If a thing can be counted, it should.
 ### Logs
 
 Logs are important for understanding tons of things about how software operates, but are frequently a bottleneck. Short-term and long-term logs should be provided, but logging should never directly interfere with the progress through a protocol's state machine.
+
