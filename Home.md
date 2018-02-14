@@ -1,3 +1,23 @@
 # Lacquer Wiki
 
-You may be interested in our [goals](https://github.com/dhobsd/lacquer/wiki/Goals) and [design documents](https://github.com/dhobsd/lacquer/wiki/Design).
+Lacquer is a project to implement a highly scalable, open-source network server framework in C. Our [goals document](https://github.com/dhobsd/lacquer/wiki/Goals) describes our tenets for design and implementation of the framework, as well as some of the rationale. The project is currently in a planning phase; we are identifying what components we need to implement and drafting design documents for those components prior to implementation. Although Lacquer's goal is primarily to be a server framework, we also intend to implement various internet protocols and services on top of the libraries, once they're completed.
+
+The core of Lacquer will include a set of libraries upon which network services can be built. A current list of features we intend to implement includes:
+
+ * Event / thread hybrid scheduling of lightweight tasks
+ * Per-CPU memory management
+ * Network wrappers
+ * Asynchronous I/O
+ * Caching and storage
+ * Configuration
+ * Process isolation / sandboxing
+ * Dynamic extension language
+
+When designs for the above points are complete, they will be linked in the list. As this project is in the planning phase, this list may change over time.
+
+In some cases, we intend to use existing libraries upon which to build these features and achieve our goals. Some of these libraries and tools include:
+
+ * [Concurrency Kit](http://concurrencykit.org/)
+ * [libfsm](https://github.com/katef/libfsm)
+ * [theft](https://github.com/silentbicycle/theft)
+
