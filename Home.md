@@ -8,11 +8,13 @@ The core of Lacquer will include a set of libraries upon which network services 
  * Per-CPU memory management
  * Network wrappers
  * Asynchronous I/O
- * Caching and storage
+ * Caching and storage of whole and partial objects
  * Configuration
  * Process isolation / sandboxing
  * Dynamic extension language
  * Clustered communication
+ * Watchdog / process management
+ * Module and hook system
 
 When designs for the above points are complete, they will be linked in the list. As this project is in the planning phase, this list may change over time.
 
