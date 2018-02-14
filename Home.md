@@ -12,6 +12,7 @@ The core of Lacquer will include a set of libraries upon which network services 
  * Configuration
  * Process isolation / sandboxing
  * Dynamic extension language
+ * Clustered communication
 
 When designs for the above points are complete, they will be linked in the list. As this project is in the planning phase, this list may change over time.
 
