@@ -20,7 +20,6 @@ When designs for the above points are complete, they will be linked in the list.
 
 In some cases, we intend to use existing libraries upon which to build these features and achieve our goals. Some of these libraries and tools include:
 
- * [Concurrency Kit](http://concurrencykit.org/)
- * [libfsm](https://github.com/katef/libfsm)
- * [theft](https://github.com/silentbicycle/theft)
-
+ * [Concurrency Kit](http://concurrencykit.org/) for lock-free / wait-free data structures, spinlocks, and safe memory reclamation.
+ * [libfsm](https://github.com/katef/libfsm) for lexer generators, regular expressions, and more.
+ * [theft](https://github.com/silentbicycle/theft) for property based testing.
