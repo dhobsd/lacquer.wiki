@@ -16,6 +16,7 @@ The core of Lacquer will include a set of libraries upon which network services 
  * Watchdog / process management
  * Module and hook system
  * Logging
+ * Tools for auto-configuration of concurrency levels based on system resources (e.g. disk throughput/latency, CPU affinity, NUMA-awareness, etc.)
 
 When designs for the above points are complete, they will be linked in the list. As this project is in the planning phase, this list may change over time.
 
